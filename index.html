@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Hospital Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar" id="sidebar">
+    <h2>🏥 MediCare</h2>
+
+    <a href="#dashboard">Dashboard</a>
+    <a href="#patients">Patients</a>
+    <a href="#doctors">Doctors</a>
+    <a href="#appointments">Appointments</a>
+    <a href="#departments">Departments</a>
+    <a href="#billing">Billing</a>
+</div>
+
+<div class="main">
+
+    <header>
+        <button onclick="toggleMenu()">☰</button>
+        <h2>Hospital Management</h2>
+        <span>Admin Panel</span>
+    </header>
+
+    <section id="dashboard">
+        <h2>Dashboard Overview</h2>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Patients</h3>
+                <p id="patientCount">120</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Doctors</h3>
+                <p>25</p>
+            </div>
+
+            <div class="card">
+                <h3>Appointments</h3>
+                <p>48</p>
+            </div>
+
+            <div class="card">
+                <h3>Departments</h3>
+                <p>8</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="patients">
+        <h2>Patient Management</h2>
+
+        <input type="text" id="search"
+               placeholder="Search patient..."
+               onkeyup="searchPatient()">
+
+        <table id="patientTable">
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Gender</th>
+                <th>Disease</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Rahul</td>
+                <td>25</td>
+                <td>Male</td>
+                <td>Fever</td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Priya</td>
+                <td>30</td>
+                <td>Female</td>
+                <td>Diabetes</td>
+            </tr>
+
+            <tr>
+                <td>103</td>
+                <td>Amit</td>
+                <td>40</td>
+                <td>Male</td>
+                <td>BP</td>
+            </tr>
+        </table>
+
+        <h3>Add New Patient</h3>
+
+        <form id="patientForm">
+            <input type="text" id="name"
+                   placeholder="Patient Name" required>
+
+            <input type="number" id="age"
+                   placeholder="Age" min="1" required>
+
+            <select id="gender" required>
+                <option value="">Select Gender</option>
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+            </select>
+
+            <input type="text" id="disease"
+                   placeholder="Disease" required>
+
+            <button type="submit">Add Patient</button>
+        </form>
+    </section>
+
+    <section id="doctors">
+        <h2>Doctor Management</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Doctor Name</th>
+                <th>Specialization</th>
+                <th>Availability</th>
+            </tr>
+
+            <tr>
+                <td>1</td>
+                <td>Dr. Kumar</td>
+                <td>Cardiologist</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>2</td>
+                <td>Dr. Sneha</td>
+                <td>Dermatologist</td>
+                <td>Available</td>
+            </tr>
+
+            <tr>
+                <td>3</td>
+                <td>Dr. Raj</td>
+                <td>Neurologist</td>
+                <td>Unavailable</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="appointments">
+        <h2>Appointments</h2>
+
+        <table>
+            <tr>
+                <th>Patient</th>
+                <th>Doctor</th>
+                <th>Date</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Rahul</td>
+                <td>Dr. Kumar</td>
+                <td>29-12-2026</td>
+                <td>Confirmed</td>
+            </tr>
+
+            <tr>
+                <td>Priya</td>
+                <td>Dr. Sneha</td>
+                <td>30-12-2026</td>
+                <td>Pending</td>
+            </tr>
+        </table>
+    </section>
+
+    <section id="departments">
+        <h2>Hospital Departments</h2>
+
+        <div class="cards">
+            <div class="card">Cardiology</div>
+            <div class="card">Neurology</div>
+            <div class="card">Orthopedics</div>
+            <div class="card">Emergency</div>
+        </div>
+    </section>
+
+    <section id="billing">
+        <h2>Billing Management</h2>
+
+        <table>
+            <tr>
+                <th>Patient</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Rahul</td>
+                <td>₹2,500</td>
+                <td>Paid</td>
+            </tr>
+
+            <tr>
+                <td>Priya</td>
+                <td>₹5,000</td>
+                <td>Pending</td>
+            </tr>
+        </table>
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
+
